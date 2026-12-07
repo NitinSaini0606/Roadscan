@@ -7,7 +7,7 @@ function Navbar() {
 
   useEffect(() => {
     let mounted = true;
-    fetch("/api/health")
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/api/health`)
       .then((response) => {
         if (!response.ok) throw new Error("Health check failed");
         return response.json();
